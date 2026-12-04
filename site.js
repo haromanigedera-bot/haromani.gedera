@@ -59,57 +59,7 @@ function chrome(){
   </div></footer>`);
 }
 
-/* ── memorial names, from the public names.json ── */
-const HEB_ORDER = ['תשרי','חשון','כסלו','טבת','שבט','אדר','אדר_א','אדר_ב','ניסן','אייר','סיון','תמוז','אב','אלול'];
-
-async function loadNames(target, limit){
-  const el = document.getElementById(target);
-  if(!el) return;
-  try{
-    const r = await fetch('names.json',{cache:'no-store'});
-    if(!r.ok) throw new Error('missing');
-    const data = await r.json();
-    if(data.generated){
-      const dv=document.getElementById('data-ver');
-      if(dv) dv.textContent=' · data '+new Date(data.generated)
-        .toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'2-digit'});
-    }
-    const list = decodeNames(data);
-    if(!list.length) return showEmpty(el);
-    list.sort((a,b)=>{
-      const m = HEB_ORDER.indexOf(a.month)-HEB_ORDER.indexOf(b.month);
-      return m!==0 ? m : (a.name||'').localeCompare(b.name||'','he');
-    });
-    const show = limit ? list.slice(0,limit) : list;
-    el.innerHTML = show.map(s=>`
-      <div class="soul">
-        <div class="n">${esc(s.name)}</div>
-        <div class="p">${s.gender==='נקבה'?'בת ':'בן '}${esc(s.parent||'')}</div>
-        <div class="d">${esc([s.day, monthLabel(s.month), s.year].filter(Boolean).join(' '))}</div>
-      </div>`).join('');
-    const c = document.getElementById(target+'-count');
-    if(c) c.textContent = limit && list.length>limit
-      ? `${show.length} מתוך ${list.length} שמות` : `${list.length} שמות`;
-  }catch{ showEmpty(el); }
-}
-
-function showEmpty(el){
-  el.outerHTML = `<div class="empty">
-    רשימת השמות תעלה לכאן בקרוב.<br>
-    <span style="font-size:14px">שמות מוצגים באתר רק באישור מפורש של המשפחה.</span></div>`;
-}
-
-/* names.json keeps the names base64-encoded, so the plain Hebrew names are not
-   sitting as text in the public repo or file for search engines to pick up. */
-function decodeNames(data){
-  if (Array.isArray(data.names)) return data.names.slice();          // old plain format
-  if (!data.data) return [];
-  const bytes = Uint8Array.from(atob(data.data), c => c.charCodeAt(0));
-  return JSON.parse(new TextDecoder().decode(bytes));
-}
-
-const monthLabel = m => m==='אדר_ב' ? "אדר ב׳" : m==='אדר_א' ? "אדר א׳" : (m||'');
-const esc = t => String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Memorial names are rendered by memorial.js (names.html, names-ticker.html). */
 
 document.addEventListener('DOMContentLoaded', () => {
   chrome();
@@ -121,10 +71,5 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!f || e.origin !== location.origin || e.source !== f.contentWindow) return;
     const x = +(e.data && e.data.nerTickerExtra);
     if (x > 0 && x < 2000) f.style.height = (440 + Math.round(x)) + 'px';
-  });
-  // names lists: <div id="names-home" data-limit="8"> / <div id="names-all">
-  ['names-home','names-all'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) loadNames(id, +el.dataset.limit || 0);
   });
 });
