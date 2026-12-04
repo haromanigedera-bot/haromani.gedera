@@ -17,20 +17,40 @@
             mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
   .track{will-change:transform;animation:run var(--dur,120s) linear infinite}
   .viewport:hover .track{animation-play-state:paused}
-  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding:12px 18px}
-  .soul{border:1px solid rgba(201,162,74,.35);border-radius:10px;padding:12px 10px;text-align:center;
+  .list{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:6px 18px}
+  .soul{flex:0 1 222px;box-sizing:border-box;display:flex;align-items:center;gap:8px;
+        border:1px solid rgba(201,162,74,.35);border-radius:10px;padding:10px 10px 10px 12px;
         background:rgba(255,255,255,.035)}
+  .soul .t{flex:1;text-align:center;min-width:0}
+  /* small memorial candle beside each name */
+  .c{flex:0 0 auto;width:22px;height:52px;overflow:visible}
+  .c .glow{mix-blend-mode:screen;transform-box:fill-box;transform-origin:50% 50%;animation:c-glow 1.9s infinite}
+  .c .sway{transform-box:fill-box;transform-origin:50% 100%;animation:c-sway 4.3s ease-in-out infinite}
+  .c .fl{transform-box:fill-box;transform-origin:50% 100%;animation:c-flick 2.7s infinite}
+  @keyframes c-flick{0%,100%{transform:scale(1,1) skewX(0)}9%{transform:scale(.95,1.06) skewX(-3deg)}
+    21%{transform:scale(1.03,.94) skewX(2deg)}34%{transform:scale(.97,1.09) skewX(3deg)}
+    47%{transform:scale(1.02,.96) skewX(-2deg)}62%{transform:scale(.96,1.05) skewX(-3.5deg)}
+    78%{transform:scale(1.03,1.02) skewX(1.5deg)}89%{transform:scale(.98,.95) skewX(0)}}
+  @keyframes c-sway{0%,100%{transform:rotate(0)}17%{transform:rotate(3deg)}39%{transform:rotate(-2deg)}
+    58%{transform:rotate(4deg)}77%{transform:rotate(-3.5deg)}90%{transform:rotate(1deg)}}
+  @keyframes c-glow{0%,100%{opacity:.8;transform:scale(1)}24%{opacity:1;transform:scale(1.08)}
+    47%{opacity:.6;transform:scale(.95)}68%{opacity:.95;transform:scale(1.04)}}
   .n{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:19px;color:#f1d48a}
   .p{font-size:14px;opacity:.85;margin-top:2px}
   .d{font-size:13px;opacity:.65;margin-top:3px}
   .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;
          font-family:'Frank Ruhl Libre',serif;font-size:20px;padding:20px;color:#e9dcb8}
   .empty small{display:block;font-family:'Heebo',sans-serif;font-size:14px;opacity:.7;margin-top:6px}
-  @keyframes run{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-  @media (prefers-reduced-motion:reduce){.track{animation:none}.viewport{overflow:auto}}
+  @keyframes run{from{transform:translateY(0)}to{transform:translateY(var(--shift,-50%))}}
+  @media (prefers-reduced-motion:reduce){.track,.c *{animation:none!important}.viewport{overflow:auto}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="cg"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset=".4" stop-color="#ffb347" stop-opacity=".35"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient>
+  <linearGradient id="co" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7b1c"/><stop offset=".55" stop-color="#ffb02e"/><stop offset="1" stop-color="#ffe9a8"/></linearGradient>
+  <linearGradient id="cw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3d9c3"/><stop offset=".45" stop-color="#fffaf0"/><stop offset="1" stop-color="#cfc3a8"/></linearGradient>
+</defs></svg>
 <div class="viewport"><div class="track" id="track"></div></div>
-<script src="names-ticker.js?v=2.8"></script>
+<script src="names-ticker.js?v=3.0"></script>
 </body></html>

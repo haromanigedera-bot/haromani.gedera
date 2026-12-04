@@ -27,15 +27,35 @@ function empty() {
       const m = HEB_ORDER.indexOf(a.month) - HEB_ORDER.indexOf(b.month);
       return m !== 0 ? m : (a.name || '').localeCompare(b.name || '', 'he');
     });
-    const cards = list.map(s => `
-      <div class="soul">
-        <div class="n">${esc(s.name)}</div>
-        <div class="p">${s.gender === 'נקבה' ? 'בת ' : 'בן '}${esc(s.parent || '')}</div>
-        <div class="d">${esc([s.day, monthLabel(s.month), s.year].filter(Boolean).join(' '))}</div>
+    // each flame starts at its own point of the cycle, so they don't flicker in step
+    const delay = i => `animation-delay:-${((i * 0.731) % 4.3).toFixed(2)}s`;
+    const candle = i => `
+        <svg class="c" viewBox="0 0 22 52" aria-hidden="true">
+          <circle class="glow" style="${delay(i)}" cx="11" cy="12" r="11" fill="url(#cg)"/>
+          <rect x="6" y="22" width="10" height="28" rx="1.5" fill="url(#cw)"/>
+          <ellipse cx="11" cy="22.3" rx="5" ry="1.2" fill="#f6efe0"/>
+          <path d="M11 22 q-.4 -2 .3 -3.6" stroke="#2b2018" stroke-width=".9" fill="none"/>
+          <g class="sway" style="${delay(i + 3)}"><g class="fl" style="${delay(i + 7)}">
+            <path d="M11 3 C13.6 8 15.2 12 14.2 15.6 C13.4 18.6 8.6 18.6 7.8 15.6 C6.8 12 8.4 8 11 3Z" fill="url(#co)"/>
+            <path d="M11 9 C12.2 11.6 12.8 13.6 12.2 15.4 C11.8 16.8 10.2 16.8 9.8 15.4 C9.2 13.6 9.8 11.6 11 9Z" fill="#fffbea"/>
+          </g></g>
+        </svg>`;
+    const cards = list.map((s, i) => `
+      <div class="soul">${candle(i)}
+        <div class="t">
+          <div class="n">${esc(s.name)}</div>
+          <div class="p">${s.gender === 'נקבה' ? 'בת ' : 'בן '}${esc(s.parent || '')}</div>
+          <div class="d">${esc([s.day, monthLabel(s.month), s.year].filter(Boolean).join(' '))}</div>
+        </div>
       </div>`).join('');
     const track = document.getElementById('track');
-    // two copies one after the other: sliding by exactly one copy loops seamlessly
-    track.innerHTML = `<div class="list">${cards}</div><div class="list" aria-hidden="true">${cards}</div>`;
-    track.style.setProperty('--dur', Math.max(30, list.length * 2.4) + 's');
+    // Copies one after the other; sliding up by exactly one copy loops seamlessly.
+    // With few names one copy is shorter than the window, so add copies to fill it.
+    track.innerHTML = `<div class="list">${cards}</div>`;
+    const h = track.firstElementChild.offsetHeight || 1;
+    const copies = Math.ceil(innerHeight / h) + 1;
+    track.innerHTML += `<div class="list" aria-hidden="true">${cards}</div>`.repeat(copies - 1);
+    track.style.setProperty('--shift', -h + 'px');
+    track.style.setProperty('--dur', Math.max(12, h / 14) + 's');   // ~14px per second
   } catch { empty(); }
 })();
