@@ -1,6 +1,7 @@
 @font-face{font-family:'StamAshkenaz';font-style:normal;font-weight:400;font-display:swap;
   src:url('assets/stam.woff') format('woff')}
 
+:root{color-scheme:only light;}
 :root{
   --navy:#132163; --navy-d:#0A1038; --navy-l:#22307E;
   --gold:#B8942F; --gold-l:#E4C46A; --gold-d:#6E5416;

@@ -1,6 +1,7 @@
 /* Memorial plaques and frames — the same look as the screen in the synagogue
    (synagogue-display/public/display.html). Used by names-ticker.html and names.html. */
 @font-face{font-family:'StamAshkenaz';font-display:swap;src:url('assets/stam.woff') format('woff')}
+:root{color-scheme:only light;}
 :root{--m-ink:#132163;--m-ink2:#22307E;--m-gold:#B8942F;--m-gold-dk:#6E5416}
 
 .mlist{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;padding:3px 12px}
