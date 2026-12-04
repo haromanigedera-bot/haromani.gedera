@@ -132,8 +132,9 @@ h2.ribbon-title{display:inline-grid;place-items:center;width:min(480px,100%);asp
   background:url('assets/theme/plaque-royal.webp') center/100% 100% no-repeat;
   filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
 .hero h1 .plain{-webkit-text-fill-color:#F3DC92}
-.hero p,.hero .sub{color:var(--t-ink);text-shadow:0 1px 0 rgba(255,255,255,.7)}
-.hero .sub{color:#7A5C17;font-weight:700}
+.hero p,.hero .sub{color:#140F05;text-shadow:0 0 6px rgba(255,250,235,.95),0 0 2px rgba(255,250,235,1)}
+.hero p{font-weight:700;font-size:clamp(18px,2.6vw,23px);line-height:1.6;max-width:680px}
+.hero .sub{color:#5A3F0A;font-weight:900;font-size:clamp(15px,2.2vw,19px);letter-spacing:2px}
 .hero.photo{background:radial-gradient(ellipse at 50% 45%,rgba(255,244,214,.75),rgba(225,203,155,.55)),
   url('assets/history/old-exterior.jpg') center 40%/cover}
 .hero.photo::before{background:url('assets/theme/curtain-right.webp') right -30px top/auto 100% no-repeat,
