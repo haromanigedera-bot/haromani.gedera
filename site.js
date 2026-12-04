@@ -4,7 +4,7 @@ const PAGES = [
   {href:'index.html',    label:'הבית'},
   {href:'history.html',  label:'ההיסטוריה'},
   {href:'rabbi.html',    label:'הצדיק משטפנשט'},
-  {href:'gan-eden.html', label:'גן גיא'},
+  {href:'gan-eden.html', label:'גן גיא אידן'},
   {href:'names.html',    label:'נר נשמה'},
   {href:'dedicate.html', label:'הנצחה ותרומה'}
 ];
