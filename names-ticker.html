@@ -7,76 +7,97 @@
 <meta name="robots" content="noindex, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>נר נשמה</title>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0;height:100%;overflow:hidden}
-  body{display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 0%,#2a2660 0%,#1b1a40 60%,#141333 100%);
-       color:#f3e9cf;font-family:'Heebo',sans-serif}
-  .viewport{position:relative;flex:1;min-height:0;overflow:hidden;
-    -webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);
-            mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
-  .track{will-change:transform;animation:run var(--dur,120s) linear infinite}
-  .viewport:hover .track{animation-play-state:paused}
-  .list{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:6px 18px}
-  .soul{flex:0 1 222px;box-sizing:border-box;display:flex;align-items:center;gap:8px;
-        border:1px solid rgba(201,162,74,.35);border-radius:10px;padding:10px 10px 10px 12px;
-        background:rgba(255,255,255,.035)}
-  .soul .t{flex:1;text-align:center;min-width:0}
-  /* small memorial candle beside each name */
-  .c{flex:0 0 auto;width:22px;height:52px;overflow:visible}
-  .c .glow{mix-blend-mode:screen;transform-box:fill-box;transform-origin:50% 50%;animation:c-glow 1.9s infinite}
-  .c .sway{transform-box:fill-box;transform-origin:50% 100%;animation:c-sway 4.3s ease-in-out infinite}
-  .c .fl{transform-box:fill-box;transform-origin:50% 100%;animation:c-flick 2.7s infinite}
-  @keyframes c-flick{0%,100%{transform:scale(1,1) skewX(0)}9%{transform:scale(.95,1.06) skewX(-3deg)}
-    21%{transform:scale(1.03,.94) skewX(2deg)}34%{transform:scale(.97,1.09) skewX(3deg)}
-    47%{transform:scale(1.02,.96) skewX(-2deg)}62%{transform:scale(.96,1.05) skewX(-3.5deg)}
-    78%{transform:scale(1.03,1.02) skewX(1.5deg)}89%{transform:scale(.98,.95) skewX(0)}}
-  @keyframes c-sway{0%,100%{transform:rotate(0)}17%{transform:rotate(3deg)}39%{transform:rotate(-2deg)}
-    58%{transform:rotate(4deg)}77%{transform:rotate(-3.5deg)}90%{transform:rotate(1deg)}}
-  @keyframes c-glow{0%,100%{opacity:.8;transform:scale(1)}24%{opacity:1;transform:scale(1.08)}
-    47%{opacity:.6;transform:scale(.95)}68%{opacity:.95;transform:scale(1.04)}}
-  .n{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:19px;color:#f1d48a}
-  .p{font-size:14px;opacity:.85;margin-top:2px}
-  .d{font-size:13px;opacity:.65;margin-top:3px}
-  /* yahrzeit marks inside the moving list */
-  .soul.wk{border-color:#c9a24a;background:rgba(201,162,74,.10)}
-  .soul.today{border:2px solid #f1d48a;background:rgba(241,212,138,.16);box-shadow:0 0 14px rgba(241,212,138,.35)}
-  .tag{display:inline-block;margin-top:5px;font-size:12px;font-weight:500;padding:1px 9px;border-radius:20px;
-       background:#c9a24a;color:#1b1a40}
-  .today .tag{background:#f1d48a;animation:pulse 2.2s ease-in-out infinite}
-  /* this week's yahrzeits — pinned above, not moving, all week long */
-  .week{flex:0 0 auto;padding:14px 18px 12px;border-bottom:1px solid rgba(201,162,74,.45);
-        background:linear-gradient(rgba(201,162,74,.13),rgba(201,162,74,.03))}
-  .week h3{margin:0 0 10px;text-align:center;font-family:'Frank Ruhl Libre',serif;font-size:21px;color:#f1d48a;font-weight:700}
-  .week h3 small{display:block;font-family:'Heebo',sans-serif;font-size:13px;font-weight:400;color:#e9dcb8;opacity:.75;margin-top:2px}
-  .week .list{padding:0}
-  .week .soul{flex-basis:300px;padding:14px 14px 14px 16px;gap:12px}
-  .week .soul .n{font-size:24px}
-  .week .soul .p{font-size:15px}
-  .week .c{width:30px;height:72px}
-  .week .tag{font-size:13px;padding:3px 14px;margin-top:7px;border-radius:10px;line-height:1.35}
-  .week .tag b{display:block;font-size:14.5px}
-  .week .soul.today{flex:1 1 100%;max-width:470px;padding:16px 18px}
-  .week .soul.today .n{font-size:28px}
-  .week .soul.today .c{width:36px;height:86px}
-  .week .soul.today .tag{font-size:15px;padding:4px 16px}
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(241,212,138,.0)}50%{box-shadow:0 0 0 5px rgba(241,212,138,.25)}}
-  .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;
-         font-family:'Frank Ruhl Libre',serif;font-size:20px;padding:20px;color:#e9dcb8}
-  .empty small{display:block;font-family:'Heebo',sans-serif;font-size:14px;opacity:.7;margin-top:6px}
-  @keyframes run{from{transform:translateY(0)}to{transform:translateY(var(--shift,-50%))}}
-  @media (prefers-reduced-motion:reduce){.track,.c *,.tag{animation:none!important}.viewport{overflow:auto}}
+/* Same look as the memorial screen in the synagogue (synagogue-display/public/display.html):
+   marble, cream plaques with an oil lamp, big gold frame with a candle for this week. */
+@font-face{font-family:'StamAshkenaz';font-display:swap;src:url('assets/stam.woff') format('woff')}
+:root{--ink:#132163;--ink2:#22307E;--gold:#B8942F;--gold-dk:#6E5416}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;font-family:'Frank Ruhl Libre',serif;-webkit-font-smoothing:antialiased;
+  background:#eef0f2 url('assets/screen/marble.jpg') center/cover}
+
+.viewport{position:relative;flex:1;min-height:0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);
+          mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+.track{will-change:transform;animation:run var(--dur,120s) linear infinite}
+.viewport:hover .track{animation-play-state:paused}
+@keyframes run{from{transform:translateY(0)}to{transform:translateY(var(--shift,-50%))}}
+.list{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;padding:3px 12px}
+
+/* ── flame (as on the screen) ── */
+.flame{position:absolute;transform:translateX(-50%);pointer-events:none}
+.flame svg{width:100%;height:100%;overflow:visible;position:relative;z-index:2}
+.glow{position:absolute;left:50%;top:40%;width:900%;height:420%;transform:translate(-50%,-50%);
+  border-radius:50%;mix-blend-mode:screen;z-index:1;
+  background:radial-gradient(closest-side,rgba(255,196,84,.62),rgba(255,150,30,.20) 45%,transparent 72%);
+  animation:pulse 3.1s ease-in-out infinite}
+.f-out{fill:#F07C10;opacity:.55}.f-mid{fill:#FFC22E}.f-in{fill:#FFF6D2}
+.fl{transform-origin:20px 74px;animation:flick 2.4s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1,1) rotate(0)}14%{transform:scale(.93,1.09) rotate(-3deg)}
+ 31%{transform:scale(1.06,.94) rotate(2deg)}49%{transform:scale(.96,1.06) rotate(-1.5deg)}
+ 66%{transform:scale(1.04,.97) rotate(2.6deg)}84%{transform:scale(.98,1.03) rotate(-.8deg)}}
+@keyframes pulse{0%,100%{opacity:.85}40%{opacity:.55}70%{opacity:1}}
+
+/* ── titles ── */
+.gold-title{font-family:'StamAshkenaz','Frank Ruhl Libre',serif;font-weight:400;letter-spacing:2px;text-align:center;
+  background:linear-gradient(180deg,#F6E2A2 0%,#DEBB63 42%,#B99235 78%,#8E6F20 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 1px 1px rgba(58,42,12,.55)) drop-shadow(0 3px 6px rgba(26,18,4,.35))}
+.stam-label{font-family:'StamAshkenaz','Frank Ruhl Libre',serif;font-weight:400;letter-spacing:1px;
+  color:var(--ink2);text-shadow:0 1px 0 rgba(255,252,240,.85),0 2px 2px rgba(60,46,14,.28)}
+
+/* ── plaque: every name ── */
+.plaque{position:relative;flex:0 0 212px;aspect-ratio:620/492;
+  background:url('assets/screen/plaque.webp') center/100% 100% no-repeat}
+.pl-in{position:absolute;top:10%;left:13%;right:13%;height:54%;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pl-name{color:var(--ink);font-size:17px;font-weight:900;line-height:1.12;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pl-par{color:#2E2718;font-size:13px;font-weight:700;line-height:1.25;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pl-date{color:#6B5624;font-size:12px;margin-top:1px}
+.pl-tag{font-size:11px;font-weight:700;margin-top:3px;padding:0 8px;border-radius:9px;line-height:1.6}
+.tag-today{background:#B8942F;color:#FFF8E2}
+.tag-week{background:var(--ink2);color:#FFF8E2}
+.plaque .flame{left:50.8%;top:66.7%;height:7.7%;aspect-ratio:.44}
+
+/* ── this week: big frame, pinned, not moving ── */
+.week{flex:0 0 auto;padding:10px 12px 12px;
+  background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,0));
+  border-bottom:2px solid rgba(184,148,47,.55)}
+.week-h{font-size:30px;line-height:1.25;margin:0 0 4px}
+.frow{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center}
+.card{position:relative;flex:0 1 330px;aspect-ratio:1000/711;
+  background:url('assets/screen/frame.webp') center/100% 100% no-repeat;
+  display:flex;align-items:center;justify-content:center}
+.card .flame{left:15.6%;top:51.3%;height:9.4%;aspect-ratio:.44}
+.cd-in{width:70%;margin-right:6%;text-align:center;padding-bottom:3%}
+.cd-when{font-size:16px;margin-bottom:4px;display:block}
+.cd-name{color:var(--ink);font-size:25px;font-weight:900;line-height:1.08;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cd-par{color:var(--ink);font-size:15px;font-weight:700;margin-top:5px}
+.cd-date{color:#5F4B1E;font-size:13px;margin-top:3px}
+.cd-yr{display:inline-block;margin-top:6px;color:var(--gold-dk);font-size:12px;font-weight:700;
+  border:1px solid rgba(110,84,22,.55);border-radius:12px;padding:0 9px}
+.card.today{flex-basis:400px}
+.card.today .cd-when{font-size:19px;color:#8E6F20}
+.card.today .cd-name{font-size:30px}
+
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;
+  font-size:21px;font-weight:700;padding:20px;color:var(--ink)}
+.empty small{display:block;font-size:14px;font-weight:400;color:#5F4B1E;margin-top:6px}
+@media (max-width:480px){.plaque{flex-basis:46%}.pl-name{font-size:15px}.pl-par{font-size:12px}
+  .card,.card.today{flex-basis:100%;max-width:300px}.cd-name,.card.today .cd-name{font-size:21px}
+  .cd-when,.card.today .cd-when{font-size:14px}.cd-par{font-size:13px}.week-h{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.track,.fl,.glow{animation:none!important}.viewport{overflow:auto}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <radialGradient id="cg"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset=".4" stop-color="#ffb347" stop-opacity=".35"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient>
-  <linearGradient id="co" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7b1c"/><stop offset=".55" stop-color="#ffb02e"/><stop offset="1" stop-color="#ffe9a8"/></linearGradient>
-  <linearGradient id="cw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3d9c3"/><stop offset=".45" stop-color="#fffaf0"/><stop offset="1" stop-color="#cfc3a8"/></linearGradient>
-</defs></svg>
 <div class="week" id="week" hidden></div>
 <div class="viewport"><div class="track" id="track"></div></div>
 <script src="hebcal-core-4.5.1.min.js"></script>
-<script src="yahrzeit.js?v=3.1"></script>
-<script src="names-ticker.js?v=3.2"></script>
+<script src="yahrzeit.js?v=3.3"></script>
+<script src="names-ticker.js?v=3.3"></script>
 </body></html>

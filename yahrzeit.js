@@ -74,7 +74,8 @@
       if (!y) continue;
       const a = y.abs();
       if (a >= wStart && a <= wEnd) return {
-        abs: a, isToday: a === tAbs, past: a < tAbs, dow: DOW_HE[y.getDay()],
+        abs: a, isToday: a === tAbs, past: a < tAbs,
+        yearsSince: death ? y.getFullYear() - death.getFullYear() : null, dow: DOW_HE[y.getDay()],
         hebDate: `${dayToHeb(y.getDate())} ${monthName(y)}`
       };
     }
