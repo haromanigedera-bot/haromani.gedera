@@ -74,7 +74,7 @@ async function loadNames(target, limit){
       if(dv) dv.textContent=' · data '+new Date(data.generated)
         .toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'2-digit'});
     }
-    const list = (data.names||[]).slice();
+    const list = decodeNames(data);
     if(!list.length) return showEmpty(el);
     list.sort((a,b)=>{
       const m = HEB_ORDER.indexOf(a.month)-HEB_ORDER.indexOf(b.month);
@@ -97,6 +97,15 @@ function showEmpty(el){
   el.outerHTML = `<div class="empty">
     רשימת השמות תעלה לכאן בקרוב.<br>
     <span style="font-size:14px">שמות מוצגים באתר רק באישור מפורש של המשפחה.</span></div>`;
+}
+
+/* names.json keeps the names base64-encoded, so the plain Hebrew names are not
+   sitting as text in the public repo or file for search engines to pick up. */
+function decodeNames(data){
+  if (Array.isArray(data.names)) return data.names.slice();          // old plain format
+  if (!data.data) return [];
+  const bytes = Uint8Array.from(atob(data.data), c => c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));
 }
 
 const monthLabel = m => m==='אדר_ב' ? "אדר ב׳" : m==='אדר_א' ? "אדר א׳" : (m||'');

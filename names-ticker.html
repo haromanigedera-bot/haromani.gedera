@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="robots" content="noindex, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>נר נשמה</title>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden}
+  body{background:radial-gradient(ellipse at 50% 0%,#2a2660 0%,#1b1a40 60%,#141333 100%);
+       color:#f3e9cf;font-family:'Heebo',sans-serif}
+  .viewport{position:absolute;inset:0;overflow:hidden;
+    -webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);
+            mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+  .track{will-change:transform;animation:run var(--dur,120s) linear infinite}
+  .viewport:hover .track{animation-play-state:paused}
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding:12px 18px}
+  .soul{border:1px solid rgba(201,162,74,.35);border-radius:10px;padding:12px 10px;text-align:center;
+        background:rgba(255,255,255,.035)}
+  .n{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:19px;color:#f1d48a}
+  .p{font-size:14px;opacity:.85;margin-top:2px}
+  .d{font-size:13px;opacity:.65;margin-top:3px}
+  .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;
+         font-family:'Frank Ruhl Libre',serif;font-size:20px;padding:20px;color:#e9dcb8}
+  .empty small{display:block;font-family:'Heebo',sans-serif;font-size:14px;opacity:.7;margin-top:6px}
+  @keyframes run{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+  @media (prefers-reduced-motion:reduce){.track{animation:none}.viewport{overflow:auto}}
+</style>
+</head>
+<body>
+<div class="viewport"><div class="track" id="track"></div></div>
+<script src="names-ticker.js?v=2.8"></script>
+</body></html>
