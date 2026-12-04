@@ -115,6 +115,13 @@ document.addEventListener('DOMContentLoaded', () => {
   chrome();
   document.querySelector('.burger').addEventListener('click',
     () => document.querySelector('.nav ul').classList.toggle('open'));
+  // the running-names frame asks for extra height when it pins this week's yahrzeits
+  window.addEventListener('message', e => {
+    const f = document.querySelector('.names-frame');
+    if (!f || e.origin !== location.origin || e.source !== f.contentWindow) return;
+    const x = +(e.data && e.data.nerTickerExtra);
+    if (x > 0 && x < 2000) f.style.height = (440 + Math.round(x)) + 'px';
+  });
   // names lists: <div id="names-home" data-limit="8"> / <div id="names-all">
   ['names-home','names-all'].forEach(id => {
     const el = document.getElementById(id);

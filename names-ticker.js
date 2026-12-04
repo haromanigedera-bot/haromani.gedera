@@ -40,20 +40,44 @@ function empty() {
             <path d="M11 9 C12.2 11.6 12.8 13.6 12.2 15.4 C11.8 16.8 10.2 16.8 9.8 15.4 C9.2 13.6 9.8 11.6 11 9Z" fill="#fffbea"/>
           </g></g>
         </svg>`;
-    const cards = list.map((s, i) => `
-      <div class="soul">${candle(i)}
+    // yahrzeit this week / today
+    const Y = window.Yahrzeit, today = Y ? Y.todayHDate() : null;
+    list.forEach(s => { try { s._wk = today ? Y.weekStatus(s, today) : null; } catch { s._wk = null; } });
+    const tag = (s, long) => {
+      const w = s._wk; if (!w) return '';
+      const his = s.gender === 'נקבה' ? 'לפטירתה' : 'לפטירתו';
+      if (w.isToday) return `<div class="tag">${long ? `היום יום השנה ${his}` : 'היום יום השנה'}</div>`;
+      if (long) return `<div class="tag">יום השנה ${his}<b>יום ${w.dow}, ${esc(w.hebDate)}</b></div>`;
+      return `<div class="tag">השבוע · יום ${w.dow}, ${esc(w.hebDate)}</div>`;
+    };
+    const card = (s, i, long) => `
+      <div class="soul${s._wk ? (s._wk.isToday ? ' wk today' : ' wk') : ''}">${candle(i)}
         <div class="t">
           <div class="n">${esc(s.name)}</div>
           <div class="p">${s.gender === 'נקבה' ? 'בת ' : 'בן '}${esc(s.parent || '')}</div>
           <div class="d">${esc([s.day, monthLabel(s.month), s.year].filter(Boolean).join(' '))}</div>
+          ${tag(s, long)}
         </div>
-      </div>`).join('');
+      </div>`;
+    const cards = list.map((s, i) => card(s, i, false)).join('');
+
+    // pinned panel: this week's names, today first, then by day of the week
+    const week = list.map((s, i) => [s, i]).filter(([s]) => s._wk)
+      .sort(([a], [b]) => (b._wk.isToday - a._wk.isToday) || (a._wk.abs - b._wk.abs));
+    if (week.length) {
+      const box = document.getElementById('week');
+      box.innerHTML = `<h3>אזכרות השבוע<small>תהא נשמתם צרורה בצרור החיים</small></h3>
+        <div class="list">${week.map(([s, i]) => card(s, i + 1000, true)).join('')}</div>`;
+      box.hidden = false;
+      // ask the home page to make the frame taller by the panel, so the moving list keeps its room
+      parent.postMessage({ nerTickerExtra: box.offsetHeight }, location.origin);
+    }
     const track = document.getElementById('track');
     // Copies one after the other; sliding up by exactly one copy loops seamlessly.
     // With few names one copy is shorter than the window, so add copies to fill it.
     track.innerHTML = `<div class="list">${cards}</div>`;
     const h = track.firstElementChild.offsetHeight || 1;
-    const copies = Math.ceil(innerHeight / h) + 1;
+    const copies = Math.ceil(Math.max(innerHeight, 440) / h) + 1;
     track.innerHTML += `<div class="list" aria-hidden="true">${cards}</div>`.repeat(copies - 1);
     track.style.setProperty('--shift', -h + 'px');
     track.style.setProperty('--dur', Math.max(12, h / 14) + 's');   // ~14px per second
