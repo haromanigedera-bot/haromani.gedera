@@ -76,3 +76,8 @@
 .memorial-board .plaque{flex-basis:230px}
 .memorial-board .pl-name{font-size:18px}
 @media (max-width:480px){.memorial-board{padding:12px 4px 16px}.memorial-board .plaque{flex-basis:260px}}
+
+/* Torah-yad cursor, as on the rest of the site (computers only) */
+@media (hover:hover) and (pointer:fine){
+  html,html *{cursor:url('assets/theme/yad.png') 2 1,url('assets/theme/yad-48.png') 1 1,auto!important}
+}

@@ -245,3 +245,10 @@ footer > .wrap > .cols > div:first-child img{filter:drop-shadow(0 2px 6px rgba(0
   .nf-grid .plaque{max-width:300px}
   .nf-in{padding:0 12px}.nf-cur{display:none}
   .nf-panel{padding:18px 12px 22px}.nf-quote{padding:10px 46px}}
+
+/* ── mouse cursor: a Torah yad, finger tip is the hot spot (computers only) ── */
+@media (hover:hover) and (pointer:fine){
+  html,html *{cursor:url('assets/theme/yad.png') 2 1,url('assets/theme/yad-48.png') 1 1,auto!important}
+  html input,html textarea,html [contenteditable]{cursor:text!important}
+  html select{cursor:default!important}
+}
