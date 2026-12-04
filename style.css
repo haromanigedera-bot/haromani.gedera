@@ -207,3 +207,53 @@ footer img{width:74px;margin-bottom:10px}
 .story h3{margin:4px 0 8px;font-size:20px;color:var(--navy)}
 .story p{font-size:15.5px;color:#3A3222;line-height:1.75}
 .hero h1 .plain{font-family:'Frank Ruhl Libre',serif;font-weight:700;letter-spacing:0}
+
+/* ── Yahrzeit candle (gan-eden) ── */
+.yahrzeit{margin:10px auto 34px;text-align:center;max-width:260px}
+.yahrzeit svg{width:190px;height:auto;display:block;margin:0 auto;padding:22px 20px 10px;box-sizing:border-box;background:radial-gradient(ellipse 70% 55% at 50% 33%,#4a3414 0%,#241a2e 55%,#15112a 100%);border-radius:95px 95px 16px 16px;border:3px solid #b8913f;box-shadow:inset 0 0 26px rgba(0,0,0,.55),0 8px 22px rgba(40,25,5,.25)}
+.yahrzeit figcaption{margin-top:10px;font-family:'Frank Ruhl Libre',serif;font-size:1.1rem;color:#4a3a22;line-height:1.5}
+.yahrzeit .ny-title{display:block;font-size:1.5rem;font-weight:700;color:#7a5418;letter-spacing:.02em}
+.yahrzeit small{color:#7d6a4c;font-size:.92rem}
+.ny-glow{mix-blend-mode:screen;transform-box:fill-box;transform-origin:50% 50%;animation:ny-glow 1.9s infinite}
+.ny-sway{transform-box:fill-box;transform-origin:50% 100%;animation:ny-sway 4.3s ease-in-out infinite}
+.ny-flame{transform-box:fill-box;transform-origin:50% 100%;animation:ny-flicker 2.7s infinite}
+.ny-core{transform-box:fill-box;transform-origin:50% 100%;animation:ny-core 1.3s infinite}
+.ny-wax-lit{animation:ny-lit 1.9s infinite}
+/* irregular steps — no two cycles line up, so it never looks like a metronome */
+@keyframes ny-flicker{
+  0%{transform:scale(1,1) skewX(0)}
+  7%{transform:scale(.97,1.04) skewX(-2deg)}
+  13%{transform:scale(1.02,.95) skewX(1deg)}
+  22%{transform:scale(.98,1.07) skewX(2.5deg)}
+  31%{transform:scale(1.03,.97) skewX(-1deg)}
+  38%{transform:scale(.96,1.02) skewX(-3deg)}
+  52%{transform:scale(1.01,1.08) skewX(1.5deg)}
+  61%{transform:scale(.99,.94) skewX(0)}
+  73%{transform:scale(1.03,1.03) skewX(-2deg)}
+  84%{transform:scale(.97,1.06) skewX(2deg)}
+  91%{transform:scale(1.01,.98) skewX(-.5deg)}
+  100%{transform:scale(1,1) skewX(0)}
+}
+@keyframes ny-sway{
+  0%,100%{transform:rotate(0)}
+  18%{transform:rotate(2.2deg)}
+  41%{transform:rotate(-1.4deg)}
+  57%{transform:rotate(3deg)}
+  76%{transform:rotate(-2.6deg)}
+  88%{transform:rotate(.8deg)}
+}
+@keyframes ny-core{
+  0%,100%{transform:scale(1,1);opacity:.95}
+  27%{transform:scale(.93,1.08);opacity:1}
+  49%{transform:scale(1.04,.92);opacity:.85}
+  80%{transform:scale(.97,1.05);opacity:1}
+}
+@keyframes ny-glow{
+  0%,100%{opacity:.85;transform:scale(1)}
+  23%{opacity:1;transform:scale(1.05)}
+  46%{opacity:.7;transform:scale(.97)}
+  64%{opacity:.95;transform:scale(1.03)}
+  83%{opacity:.78;transform:scale(.99)}
+}
+@keyframes ny-lit{0%,100%{opacity:.8}30%{opacity:1}55%{opacity:.6}78%{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.ny-glow,.ny-sway,.ny-flame,.ny-core,.ny-wax-lit{animation:none}}

@@ -9,7 +9,7 @@
 <meta name="description" content="גן המשחקים הצמוד לבית הכנסת הרומני בגדרה, לזכרו של גיא אידן ז״ל.">
 <link rel="icon" href="assets/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2.5">
+<link rel="stylesheet" href="style.css?v=2.7">
 </head>
 <body data-page="gan-eden.html">
 <div class="hero" style="padding:54px 0 46px"><div class="wrap">
@@ -23,6 +23,57 @@
   <figure class="portrait">
     <img src="assets/guy-portrait.jpg" alt="גיא אידן ז״ל מחייך">
     <figcaption>גיא אידן ז״ל</figcaption>
+  </figure>
+
+  <figure class="yahrzeit" aria-label="נר נשמה דולק לזכרו של גיא אידן ז״ל">
+    <svg viewBox="0 0 160 280" role="img" aria-hidden="true">
+      <defs>
+        <radialGradient id="ny-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#ffd27a" stop-opacity=".85"/>
+          <stop offset=".35" stop-color="#ffb347" stop-opacity=".35"/>
+          <stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="ny-outer" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#ff7b1c"/>
+          <stop offset=".55" stop-color="#ffb02e"/>
+          <stop offset="1" stop-color="#ffe9a8" stop-opacity=".9"/>
+        </linearGradient>
+        <linearGradient id="ny-inner" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#fff6d6"/>
+          <stop offset="1" stop-color="#fffdf4"/>
+        </linearGradient>
+        <linearGradient id="ny-wax" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#e9e1cf"/>
+          <stop offset=".45" stop-color="#fffaf0"/>
+          <stop offset="1" stop-color="#d8cdb5"/>
+        </linearGradient>
+        <linearGradient id="ny-wax-lit" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/>
+          <stop offset=".3" stop-color="#ffcf7a" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <circle class="ny-glow" cx="80" cy="92" r="78" fill="url(#ny-glow)"/>
+      <!-- candle -->
+      <rect x="56" y="128" width="48" height="134" rx="4" fill="url(#ny-wax)"/>
+      <rect x="56" y="128" width="48" height="134" rx="4" fill="url(#ny-wax-lit)" class="ny-wax-lit"/>
+      <ellipse cx="80" cy="129" rx="24" ry="5" fill="#f6efe0"/>
+      <path d="M62 129 q2 14 0 22 q-3 4 -5 0 v-22z" fill="#f4ecdb"/>
+      <path d="M93 129 q1 9 -1 14 q-2 3 -4 0 q-1 -6 0 -14z" fill="#f4ecdb"/>
+      <rect x="50" y="260" width="60" height="8" rx="3" fill="#8a6a3a"/>
+      <!-- wick -->
+      <path d="M80 129 q-1 -7 1 -14" stroke="#2b2018" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <!-- flame -->
+      <g class="ny-sway"><g class="ny-flame">
+        <path d="M80 34 C92 60 101 80 96 100 C92 116 68 116 64 100 C59 80 68 60 80 34Z" fill="url(#ny-outer)"/>
+        <path class="ny-core" d="M80 66 C86 80 89 92 86 102 C84 110 76 110 74 102 C71 92 74 80 80 66Z" fill="url(#ny-inner)"/>
+        <ellipse cx="80" cy="108" rx="6" ry="5" fill="#6fa8ff" opacity=".55"/>
+      </g></g>
+    </svg>
+    <figcaption>
+      <span class="ny-title">נר נשמה</span>
+      לזכרו של גיא אידן ז״ל<br>
+      <small>תהא נשמתו צרורה בצרור החיים</small>
+    </figcaption>
   </figure>
 
   <h2>מי היה גיא</h2><div class="rule"></div>
