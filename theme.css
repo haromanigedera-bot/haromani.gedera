@@ -30,10 +30,10 @@ header{background:linear-gradient(180deg,#14246F,#0A1446);border-bottom:0;
 .stage{position:relative;overflow:hidden;text-align:center;padding:150px 0 70px;min-height:640px;
   background:radial-gradient(ellipse at 50% 40%,rgba(255,244,214,.95),rgba(246,232,200,.6) 45%,rgba(214,190,140,.55)),
     url('assets/theme/marble-tile.webp') center/661px auto}
-.stage .valance{position:absolute;top:0;inset-inline:0;height:118px;z-index:3;
+.stage .valance{position:absolute;top:0;inset-inline:0;height:118px;z-index:6;
   background:url('assets/theme/valance.webp') center top/auto 118px repeat-x;
   filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
-.stage .curtain{position:absolute;top:0;height:100%;width:auto;max-width:none;z-index:2;
+.stage .curtain{position:absolute;top:0;height:100%;width:auto;max-width:none;z-index:3;
   filter:drop-shadow(0 0 14px rgba(0,0,0,.35))}
 .stage .c-r{right:-40px}.stage .c-l{left:-40px}
 .stage .column{position:absolute;bottom:34px;height:min(470px,72%);width:auto;z-index:1;
@@ -41,18 +41,24 @@ header{background:linear-gradient(180deg,#14246F,#0A1446);border-bottom:0;
 .stage .k-r{right:clamp(110px,11vw,230px)}.stage .k-l{left:clamp(110px,11vw,230px)}
 .stage .floor{position:absolute;bottom:0;inset-inline:0;height:40px;z-index:1;
   background:url('assets/theme/base-trim.webp') center/100% 100%}
-.stage-in{position:relative;z-index:4;max-width:680px;margin:0 auto;padding:0 20px}
-.stage .crest{width:96px;margin:0 auto 6px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+.stage-in{position:relative;max-width:1120px;margin:0 auto;padding:0 20px}
+.stage .hall{width:min(660px,78%);height:auto;margin:-10px auto -64px;position:relative;z-index:2;
+  filter:drop-shadow(0 10px 18px rgba(60,40,5,.28))}
+.title-row{position:relative;z-index:5}
+.title-row .royal{margin:0 auto}
+.stage > .crest{position:absolute;z-index:4;top:96px;right:clamp(70px,9vw,170px);width:clamp(90px,14vw,200px);margin:0;
+  filter:drop-shadow(0 0 10px rgba(255,236,170,.95)) drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.stage-in > p,.stage-in > .btns,.stage-in > .stage-sub{position:relative;z-index:5}
 .royal{width:min(620px,100%);aspect-ratio:831/275;margin:0 auto;display:grid;place-items:center;
   background:url('assets/theme/plaque-royal.webp') center/100% 100% no-repeat;
   padding:9% 12% 5%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
 .royal h1{font-family:'StamAshkenaz','Frank Ruhl Libre',serif;font-weight:400;letter-spacing:2px;
-  font-size:clamp(26px,5.4vw,50px);line-height:1.1;margin:0;
+  font-size:clamp(26px,5.2vw,46px);line-height:1.1;margin:0;white-space:nowrap;
   background:linear-gradient(180deg,#FFF1BF,#EBCB72 45%,#C49A3A 80%,#9C7724);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
 .stage-sub{color:#6A4C0F;font-weight:900;letter-spacing:3px;font-size:clamp(16px,2.4vw,19px);margin-top:12px}
-.stage p{color:#1A1408;font-weight:700;font-size:clamp(17px,2.6vw,22px);line-height:1.6;margin:12px auto 0;max-width:560px;
+.stage p{max-width:560px!important;color:#1A1408;font-weight:700;font-size:clamp(17px,2.6vw,22px);line-height:1.6;margin:12px auto 0;max-width:560px;
   text-shadow:0 1px 0 rgba(255,255,255,.7)}
 
 /* ── section backgrounds & ribbon titles ── */
@@ -157,9 +163,12 @@ footer > .wrap > .cols > div:first-child img{filter:drop-shadow(0 2px 6px rgba(0
   .stage{padding:100px 0 60px;min-height:0}
   .stage .valance{height:78px;background-size:auto 78px}
   .stage .curtain{height:100%;width:auto}
-  .stage .c-r{right:-150px}.stage .c-l{left:-150px}
+  .stage .c-r{right:-105px}.stage .c-l{left:-105px}
   .stage-in{padding:0 46px}
-  .stage .crest{width:70px}
+  .stage > .crest{top:62px;right:8px;width:74px}
+  .royal h1{font-size:clamp(18px,6vw,26px);white-space:nowrap}
+  .stage .hall{width:86%;margin:28px auto -30px}
+  .stage-in{padding:0 14px}
   .hero{padding:100px 0 40px!important}
   .hero::after{height:66px;background-size:auto 66px}
   .hero::before{background-position:right -130px top,left -130px top}

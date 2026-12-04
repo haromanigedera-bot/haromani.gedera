@@ -60,5 +60,49 @@
       </article>`).join('');
   }
 
-  document.addEventListener('DOMContentLoaded', () => { parsha(); lessons(); });
+
+  // Logo in the middle of the blue velvet triangle of the right curtain
+  // (between the rope and the gold fringe), below the top valance, at any width.
+  // Triangle outline in the curtain image's own pixels (curtain-right.webp, 295x772).
+  const TRI = [[35,10],[262,10],[250,120],[205,230],[188,262],[175,262],[120,220],[60,120]];
+  function clip(poly, inside, cut) {           // Sutherland–Hodgman against one edge
+    const out = [];
+    poly.forEach((p, i) => {
+      const q = poly[(i + 1) % poly.length], a = inside(p), b = inside(q);
+      if (a) out.push(p);
+      if (a !== b) out.push(cut(p, q));
+    });
+    return out;
+  }
+  function placeCrest() {
+    const stage = document.querySelector('.stage'), cur = stage && stage.querySelector('.c-r'),
+          crest = stage && stage.querySelector(':scope > .crest'), val = stage && stage.querySelector('.valance');
+    if (!cur || !crest || !cur.naturalHeight) return;
+    const S = stage.getBoundingClientRect(), C = cur.getBoundingClientRect(), k = C.height / cur.naturalHeight;
+    let poly = TRI.map(([x, y]) => [C.left - S.left + x * k, C.top - S.top + y * k]);
+    const top = val.getBoundingClientRect().bottom - S.top - 6, right = Math.min(S.width, innerWidth - S.left);
+    const atY = (p, q, y) => [p[0] + (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1]), y];
+    const atX = (p, q, x) => [x, p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0])];
+    poly = clip(poly, p => p[1] >= top, (p, q) => atY(p, q, top));
+    poly = clip(poly, p => p[0] <= right, (p, q) => atX(p, q, right));
+    if (poly.length < 3) { crest.style.display = 'none'; return; }
+    let A = 0, cx = 0, cy = 0, per = 0;
+    poly.forEach((p, i) => {
+      const q = poly[(i + 1) % poly.length], c = p[0] * q[1] - q[0] * p[1];
+      A += c; cx += (p[0] + q[0]) * c; cy += (p[1] + q[1]) * c; per += Math.hypot(q[0] - p[0], q[1] - p[1]);
+    });
+    A /= 2; cx /= 6 * A; cy /= 6 * A;
+    const size = Math.max(52, Math.min(210, 4 * Math.abs(A) / per * 1.25));   // ~ the inscribed circle
+    cx = Math.min(cx, right - size / 2 - 4); cy = Math.max(cy, top + size / 2 - 4);
+    Object.assign(crest.style, {display: '', left: cx - size / 2 + 'px', top: cy - size / 2 + 'px',
+      width: size + 'px', right: 'auto'});
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    parsha(); lessons();
+    const cur = document.querySelector('.stage .c-r');
+    if (cur) { cur.complete ? placeCrest() : cur.addEventListener('load', placeCrest); }
+    addEventListener('resize', placeCrest);
+    addEventListener('load', placeCrest);
+  });
 })();
