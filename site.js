@@ -31,7 +31,10 @@ function chrome(){
   </div></header>`);
 
   document.body.insertAdjacentHTML('beforeend', `
-  <footer><div class="wrap">
+  <footer>
+  <img class="fc fc-r" src="assets/theme/corner.webp" alt="">
+  <img class="fc fc-l" src="assets/theme/corner.webp" alt="">
+  <div class="wrap">
     <div class="cols">
       <div>
         <img src="assets/logo-white.png" alt="">
@@ -44,8 +47,9 @@ function chrome(){
       </div>
       <div>
         <h4>צור קשר</h4>
-        <div>גבאי בית הכנסת: אמיר כהן, שמעון טריקי, טל מרחבי</div>
-        <div style="margin-top:6px;color:#8C96BC">להשלמה: כתובת מדויקת, טלפון ומייל</div>
+        <div class="ico"><img src="assets/theme/icon-pin.webp" alt=""><span>${SYN.name}, ${SYN.city}</span></div>
+        <div class="ico"><img src="assets/theme/icon-calendar.webp" alt=""><a href="index.html#lessons-sec">פרשת השבוע ושיעורים</a></div>
+        <div style="margin-top:10px">גבאי בית הכנסת: אמיר כהן, שמעון טריקי, טל מרחבי</div>
       </div>
     </div>
     <div class="copy">

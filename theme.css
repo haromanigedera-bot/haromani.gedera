@@ -1,0 +1,237 @@
+/* Royal theme: velvet curtains, marble, gold frames. Loaded after style.css on every page.
+   Ornaments: assets/theme/*.webp, cut from the synagogue's asset sheets. */
+:root{--t-gold:#C9A23F;--t-gold-l:#F3DC92;--t-navy:#0E1A5C;--t-ink:#2A2112}
+
+body{background:linear-gradient(rgba(251,246,233,.86),rgba(251,246,233,.86)),
+  #F6EEDB url('assets/theme/marble-tile.webp') center/661px auto fixed;
+  --muted:#3A3122;color:#1F1A10;font-size:18px;font-weight:500}
+section p,section li,.tl span,.notice,.card p,figcaption{color:#2A2316;font-weight:500}
+.tl span{font-size:17px}
+.tl b{font-size:20px}
+h3{color:var(--t-navy);font-weight:900}
+.lead{color:#4A3B1C;font-weight:500}
+@media(max-width:760px){body{font-size:17px}}
+
+/* ── header ── */
+header{background:linear-gradient(180deg,#14246F,#0A1446);border-bottom:0;
+  box-shadow:0 3px 0 #B8942F,0 5px 0 #6E5416,0 8px 18px rgba(0,0,0,.25)}
+.nav a.lnk.on{background:linear-gradient(180deg,#F3DC92,#C9A23F 55%,#9C7A25);color:#1a1405;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+
+/* ── buttons (gold / navy pills, like the sheet) ── */
+.gbtn{display:inline-block;min-width:170px;padding:12px 30px;border-radius:999px;text-align:center;
+  font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:17px;text-decoration:none;
+  border:2px solid #C9A23F;box-shadow:0 0 0 2px #7A5C17,0 4px 10px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.35)}
+.gbtn.gold{background:linear-gradient(180deg,#FBE7A6,#E1BC5C 45%,#B98F2E);color:#2A1E05}
+.gbtn.navy{background:linear-gradient(180deg,#22348A,#0E1A5C 60%,#0A1246);color:#F3DC92}
+.gbtn:hover{filter:brightness(1.08)}
+
+/* ── home stage: curtains, valance, columns ── */
+.stage{position:relative;overflow:hidden;text-align:center;padding:150px 0 70px;min-height:640px;
+  background:radial-gradient(ellipse at 50% 40%,rgba(255,244,214,.95),rgba(246,232,200,.6) 45%,rgba(214,190,140,.55)),
+    url('assets/theme/marble-tile.webp') center/661px auto}
+.stage .valance{position:absolute;top:0;inset-inline:0;height:118px;z-index:3;
+  background:url('assets/theme/valance.webp') center top/auto 118px repeat-x;
+  filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.stage .curtain{position:absolute;top:0;height:100%;width:auto;max-width:none;z-index:2;
+  filter:drop-shadow(0 0 14px rgba(0,0,0,.35))}
+.stage .c-r{right:-40px}.stage .c-l{left:-40px}
+.stage .column{position:absolute;bottom:34px;height:min(470px,72%);width:auto;z-index:1;
+  filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.stage .k-r{right:clamp(170px,19vw,250px)}.stage .k-l{left:clamp(170px,19vw,250px)}
+.stage .floor{position:absolute;bottom:0;inset-inline:0;height:40px;z-index:1;
+  background:url('assets/theme/base-trim.webp') center/100% 100%}
+.stage-in{position:relative;z-index:4;max-width:640px;margin:0 auto;padding:0 20px}
+.stage .crest{width:96px;margin:0 auto 6px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+.royal{width:min(620px,100%);aspect-ratio:831/275;margin:0 auto;display:grid;place-items:center;
+  background:url('assets/theme/plaque-royal.webp') center/100% 100% no-repeat;
+  padding:9% 12% 5%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+.royal h1{font-family:'StamAshkenaz','Frank Ruhl Libre',serif;font-weight:400;letter-spacing:2px;
+  font-size:clamp(26px,5.4vw,50px);line-height:1.1;margin:0;
+  background:linear-gradient(180deg,#FFF1BF,#EBCB72 45%,#C49A3A 80%,#9C7724);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+.stage-sub{color:#7A5C17;font-weight:700;letter-spacing:3px;font-size:14px;margin-top:10px}
+.stage p{color:var(--t-ink);font-size:clamp(15px,2.2vw,18px);margin:10px auto 0;max-width:520px;
+  text-shadow:0 1px 0 rgba(255,255,255,.7)}
+
+/* ── section backgrounds & ribbon titles ── */
+section.parchment-bg{background:linear-gradient(180deg,rgba(251,243,222,.94),rgba(244,231,199,.94))}
+section.marble-bg{background:rgba(255,255,255,.55)}
+section.parchment-bg,section.marble-bg{border:0;position:relative}
+section.parchment-bg::before,section.marble-bg::before{content:"";position:absolute;top:-16px;left:50%;
+  width:min(520px,90%);height:34px;transform:translateX(-50%);z-index:2;
+  background:url('assets/theme/divider.webp') center/contain no-repeat}
+h2.ribbon-title{display:inline-grid;place-items:center;width:min(480px,100%);aspect-ratio:483/94;
+  background:url('assets/theme/ribbon.webp') center/100% 100% no-repeat;
+  color:#F3DC92;font-size:clamp(18px,3.2vw,27px);padding:0 12% 3.5%;white-space:nowrap;margin:0 0 22px;line-height:1.1;
+  text-shadow:0 2px 2px rgba(0,0,0,.5);filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.marble-bg .lead,.parchment-bg .lead{margin-top:-8px;color:#5F4B1E}
+
+/* ── parsha on a Torah scroll ── */
+.torah{width:min(640px,100%);aspect-ratio:643/351;margin:0 auto;display:grid;place-items:center;
+  background:url('assets/theme/scroll.webp') center/100% 100% no-repeat;
+  filter:drop-shadow(0 10px 16px rgba(80,55,10,.3));padding:6% 17%}
+.torah-in{text-align:center;color:var(--t-ink);line-height:1.25}
+.ps-label{font-size:clamp(13px,2.4vw,17px);color:#7A5C17;font-weight:700;letter-spacing:2px}
+.ps-name{font-family:'StamAshkenaz','Frank Ruhl Libre',serif;font-size:clamp(34px,8vw,64px);
+  color:var(--t-navy);line-height:1.15;margin:2px 0}
+.ps-date{font-family:'Frank Ruhl Libre',serif;font-size:clamp(14px,2.6vw,19px);color:#3E3220}
+.ps-times{display:flex;gap:6px 22px;justify-content:center;flex-wrap:wrap;margin-top:8px;
+  font-size:clamp(12.5px,2.3vw,15.5px);color:#3E3220}
+.ps-where{flex-basis:100%;font-size:.85em;color:#7A5C17;font-weight:700;letter-spacing:1px;margin-bottom:-6px}
+.ps-times b{color:var(--t-navy);font-size:1.12em}
+
+/* ── lessons on gold-framed parchment ── */
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;justify-items:center}
+.lesson{width:100%;max-width:560px;text-align:center;color:var(--t-ink);
+  border:26px solid transparent;border-image:url('assets/theme/frame-gold.webp') 30 fill / 26px stretch;
+  padding:10px 16px 8px;filter:drop-shadow(0 8px 12px rgba(80,55,10,.25))}
+.lesson h3{font-family:'Frank Ruhl Libre',serif;font-size:clamp(21px,3.6vw,27px);color:var(--t-navy);margin:2px 0 6px}
+.ls-when{display:inline-block;background:linear-gradient(180deg,#22348A,#0E1A5C);color:#F3DC92;
+  border:1px solid #C9A23F;border-radius:999px;padding:2px 16px;font-weight:700;font-size:15px}
+.ls-ded{font-family:'Frank Ruhl Libre',serif;font-size:17px;color:#5F4B1E;margin:0}
+.ls-note{font-size:15px;margin-top:6px!important;color:#3E3220}
+.empty-lesson p{color:#5F4B1E;margin:6px 0}
+
+/* ── four parchment frames ── */
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;align-items:stretch}
+.pframe{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;
+  color:var(--t-ink);border:solid transparent;border-width:64px 26px 66px;
+  border-image:url('assets/theme/frame-tall.webp') 82 44 84 44 fill / 64px 26px 66px stretch;
+  padding:0 6px;filter:drop-shadow(0 8px 12px rgba(80,55,10,.28));transition:transform .2s}
+.pframe:hover{transform:translateY(-4px)}
+.pframe img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;margin-top:-22px;
+  border:2px solid #C9A23F;box-shadow:0 0 0 2px #7A5C17}
+.pframe h3{font-family:'Frank Ruhl Libre',serif;color:var(--t-navy);font-size:21px;margin:12px 0 6px}
+.pframe p{font-size:15px;line-height:1.65;color:#3E3220;flex:1}
+.pframe .more{margin-top:10px;font-weight:700;color:#7A5C17;font-size:14.5px}
+.pframe .more::after{content:" ←"}
+
+/* ── inner page heroes: curtains + plaque ── */
+.hero{background:radial-gradient(ellipse at 50% 45%,rgba(255,244,214,.95),rgba(225,203,155,.6)),
+    url('assets/theme/marble-tile.webp') center/661px auto;
+  border-bottom:0;padding:120px 0 56px!important;overflow:hidden}
+.hero::before{background:url('assets/theme/curtain-right.webp') right -30px top/auto 100% no-repeat,
+  url('assets/theme/curtain-left.webp') left -30px top/auto 100% no-repeat;z-index:1}
+.hero::after{content:"";position:absolute;top:0;inset-inline:0;height:96px;z-index:2;
+  background:url('assets/theme/valance.webp') center top/auto 96px repeat-x;
+  filter:drop-shadow(0 5px 7px rgba(0,0,0,.3))}
+.hero .wrap{z-index:3}
+.hero h1{position:relative;display:inline-block;vertical-align:top;width:min(560px,92%);aspect-ratio:831/275;
+  padding:min(68px,9.2vw) 0 0;line-height:1.2;white-space:nowrap;font-size:clamp(24px,5vw,44px);
+  background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  color:#F3DC92;-webkit-text-fill-color:#F3DC92;text-shadow:0 2px 2px rgba(0,0,0,.6);filter:none}
+.hero h1::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:url('assets/theme/plaque-royal.webp') center/100% 100% no-repeat;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.hero h1 .plain{-webkit-text-fill-color:#F3DC92}
+.hero p,.hero .sub{color:var(--t-ink);text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.hero .sub{color:#7A5C17;font-weight:700}
+.hero.photo{background:radial-gradient(ellipse at 50% 45%,rgba(255,244,214,.75),rgba(225,203,155,.55)),
+  url('assets/history/old-exterior.jpg') center 40%/cover}
+.hero.photo::before{background:url('assets/theme/curtain-right.webp') right -30px top/auto 100% no-repeat,
+  url('assets/theme/curtain-left.webp') left -30px top/auto 100% no-repeat}
+.hero img.crest{display:none}
+.hero .btn-out{border-color:#7A5C17;color:#2A1E05}
+
+/* ── footer ── */
+footer{position:relative;background:linear-gradient(180deg,#101D63,#070D33);border-top:0;
+  padding:64px 0 28px;overflow:hidden}
+footer::before{content:"";position:absolute;top:0;inset-inline:0;height:16px;
+  background:url('assets/theme/base-trim.webp') center/100% 100%}
+footer .fc{position:absolute;top:10px;width:clamp(70px,12vw,140px);pointer-events:none;opacity:.95}
+footer .fc-r{right:0;transform:scaleX(-1)}footer .fc-l{left:0}
+footer .wrap{position:relative;z-index:1}
+footer .ico{display:flex;align-items:center;gap:10px;margin-top:8px}
+footer .ico img{width:34px;height:34px;margin:0}
+footer > .wrap > .cols > div:first-child img{filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+
+/* ── names frame on the home page ── */
+.names-frame{border:3px solid #C9A23F;box-shadow:0 0 0 3px #7A5C17,0 10px 24px rgba(0,0,0,.2)}
+
+@media(max-width:900px){
+  .stage .column{display:none}
+}
+@media(max-width:760px){
+  .stage{padding:100px 0 60px;min-height:0}
+  .stage .valance{height:78px;background-size:auto 78px}
+  .stage .curtain{height:100%;width:auto}
+  .stage .c-r{right:-150px}.stage .c-l{left:-150px}
+  .stage-in{padding:0 46px}
+  .stage .crest{width:70px}
+  .hero{padding:100px 0 40px!important}
+  .hero::after{height:66px;background-size:auto 66px}
+  .hero::before{background-position:right -130px top,left -130px top}
+  .hero .wrap{padding:0 40px}
+  .torah{padding:6% 15%}
+  .gbtn{min-width:0;padding:10px 20px;font-size:16px}
+  footer .fc{width:64px}
+}
+
+/* ── names page ("דף נפטרים") ── */
+.nf-stage{position:relative;overflow:hidden;padding:34px 0 60px;
+  background:radial-gradient(ellipse at 50% 30%,rgba(255,248,226,.9),rgba(236,222,190,.55)),
+    url('assets/theme/marble-tile.webp') center/661px auto}
+.nf-cur{position:absolute;top:0;height:min(1000px,100%);width:auto;max-width:none;z-index:1;
+  filter:drop-shadow(0 0 12px rgba(0,0,0,.35))}
+.nf-cur-r{right:0}.nf-cur-l{left:0}
+.nf-col{position:absolute;top:40px;height:560px;width:auto;z-index:1;opacity:.95;
+  filter:drop-shadow(0 8px 10px rgba(0,0,0,.2))}
+.nf-col-r{right:calc(50% - 560px)}.nf-col-l{left:calc(50% - 560px)}
+.nf-in{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:0 20px}
+.nf-scroll{width:min(560px,100%);aspect-ratio:534/217;margin:-18px auto 18px;display:grid;place-items:center;
+  background:url('assets/theme/scroll-wide.webp') center/100% 100% no-repeat;
+  filter:drop-shadow(0 8px 12px rgba(80,55,10,.28));padding:0 14%;text-align:center}
+.nf-scroll > div{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.6vw,14px);width:100%;min-width:0}
+.nf-scroll > div::before,.nf-scroll > div::after{content:"";flex:0 1 84px;min-width:26px;aspect-ratio:3/1;
+  background:url('assets/theme/fleur.svg') center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(80,55,10,.35))}
+.nf-scroll > div::before{transform:scaleX(-1)}
+.nf-scroll b{display:block;font-family:'Frank Ruhl Libre',serif;font-weight:900;color:var(--t-navy);
+  font-size:clamp(30px,7vw,52px);line-height:1.1;letter-spacing:1px}
+.nf-scroll span{display:block;color:#3E3220;font-size:clamp(13px,2.4vw,17px);margin-top:4px}
+.nf-panel{position:relative;padding:22px 26px 30px;border-radius:6px;
+  background:rgba(250,246,238,.93) url('assets/theme/marble-tile.webp') center top/661px auto;
+  border:3px solid #C9A23F;box-shadow:0 0 0 2px #7A5C17,inset 0 0 0 6px rgba(201,162,63,.25),0 14px 30px rgba(60,40,5,.25)}
+.nf-panel::before,.nf-panel::after{content:"";position:absolute;top:-14px;width:64px;height:74px;
+  background:url('assets/theme/corner.webp') center/contain no-repeat}
+.nf-panel::before{left:-14px}.nf-panel::after{right:-14px;transform:scaleX(-1)}
+.nf-h{display:flex;align-items:center;justify-content:center;gap:16px;font-size:clamp(36px,6.4vw,56px);line-height:1.15;
+  color:var(--t-navy);margin:0;font-weight:900}
+.nf-h::before,.nf-h::after{content:"";width:min(170px,22vw);height:30px;
+  background:url('assets/theme/divider-jewel.webp') center/contain no-repeat}
+.nf-count{text-align:center;color:#7A5C17;font-size:14.5px;margin:0 0 14px}
+.nf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 18px}
+.nf-grid .plaque{flex:none;width:100%;aspect-ratio:304/158;
+  background:url('assets/theme/plaque-jewel.webp') center/100% 100% no-repeat;
+  filter:drop-shadow(0 5px 7px rgba(80,55,10,.28))}
+.nf-grid .pl-in{top:21%;bottom:21%;height:auto;left:13%;right:13%;display:flex;flex-direction:column;
+  justify-content:center}
+.nf-grid .pl-name{font-size:clamp(16px,1.9vw,19px)}
+.nf-grid .pl-par{font-size:13.5px}
+.nf-grid .pl-date{font-size:12.5px}
+.nf-grid .plaque .flame{left:89%;top:23%;height:19%;z-index:2}
+.nf-grid .plaque::after{content:"";position:absolute;left:89%;top:38.5%;height:39%;aspect-ratio:24/64;
+  transform:translateX(-50%);background:url('assets/theme/candle.svg') center/contain no-repeat;
+  filter:drop-shadow(0 2px 2px rgba(60,40,5,.35));z-index:1}
+.nf-grid .pl-in{right:17%}
+.nf-panel .mb-week{margin-bottom:18px}
+.nf-quote{margin:30px auto 24px;max-width:780px;text-align:center;font-style:normal;
+  font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:clamp(18px,2.9vw,25px);line-height:1.45;
+  color:var(--t-navy);border:16px solid transparent;
+  border-image:url('assets/theme/quote-box.webp') 16 fill / 16px stretch;
+  padding:12px clamp(70px,16%,150px);position:relative;
+  filter:drop-shadow(0 6px 10px rgba(80,55,10,.22))}
+.nf-quote::before,.nf-quote::after{content:"";position:absolute;top:50%;width:clamp(48px,12%,100px);aspect-ratio:3/1;
+  transform:translateY(-50%);background:url('assets/theme/fleur.svg') center/contain no-repeat}
+.nf-quote::before{left:clamp(10px,7%,80px)}
+.nf-quote::after{right:clamp(10px,7%,80px);transform:translateY(-50%) scaleX(-1)}
+.nf-notice{max-width:760px;margin:34px auto 0}
+
+@media(max-width:1180px){.nf-col{display:none}}
+@media(max-width:900px){.nf-grid{grid-template-columns:repeat(2,1fr)}
+  .nf-in{padding:0 56px}.nf-cur{height:min(760px,100%)}.nf-cur-r{right:-90px}.nf-cur-l{left:-90px}}
+@media(max-width:560px){.nf-grid{grid-template-columns:1fr;justify-items:center}
+  .nf-grid .plaque{max-width:300px}
+  .nf-in{padding:0 12px}.nf-cur{display:none}
+  .nf-panel{padding:18px 12px 22px}.nf-quote{padding:10px 46px}}

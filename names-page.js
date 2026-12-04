@@ -15,7 +15,7 @@
       w.hidden = false;
     }
     document.getElementById('memorial-list').innerHTML = list.map(M.plaque).join('');
-    if (count) count.textContent = `${list.length} שמות`;
+    if (count) count.textContent = `${list.length} שמות · באישור המשפחות`;
   } catch {
     board.outerHTML = `<div class="empty">רשימת השמות תעלה לכאן בקרוב.<br>
       <span style="font-size:14px">שמות מוצגים באתר רק באישור מפורש של המשפחה.</span></div>`;
