@@ -38,10 +38,10 @@ header{background:linear-gradient(180deg,#14246F,#0A1446);border-bottom:0;
 .stage .c-r{right:-40px}.stage .c-l{left:-40px}
 .stage .column{position:absolute;bottom:34px;height:min(470px,72%);width:auto;z-index:1;
   filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
-.stage .k-r{right:clamp(170px,19vw,250px)}.stage .k-l{left:clamp(170px,19vw,250px)}
+.stage .k-r{right:clamp(110px,11vw,230px)}.stage .k-l{left:clamp(110px,11vw,230px)}
 .stage .floor{position:absolute;bottom:0;inset-inline:0;height:40px;z-index:1;
   background:url('assets/theme/base-trim.webp') center/100% 100%}
-.stage-in{position:relative;z-index:4;max-width:640px;margin:0 auto;padding:0 20px}
+.stage-in{position:relative;z-index:4;max-width:680px;margin:0 auto;padding:0 20px}
 .stage .crest{width:96px;margin:0 auto 6px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
 .royal{width:min(620px,100%);aspect-ratio:831/275;margin:0 auto;display:grid;place-items:center;
   background:url('assets/theme/plaque-royal.webp') center/100% 100% no-repeat;
@@ -51,8 +51,8 @@ header{background:linear-gradient(180deg,#14246F,#0A1446);border-bottom:0;
   background:linear-gradient(180deg,#FFF1BF,#EBCB72 45%,#C49A3A 80%,#9C7724);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
-.stage-sub{color:#7A5C17;font-weight:700;letter-spacing:3px;font-size:14px;margin-top:10px}
-.stage p{color:var(--t-ink);font-size:clamp(15px,2.2vw,18px);margin:10px auto 0;max-width:520px;
+.stage-sub{color:#6A4C0F;font-weight:900;letter-spacing:3px;font-size:clamp(16px,2.4vw,19px);margin-top:12px}
+.stage p{color:#1A1408;font-weight:700;font-size:clamp(17px,2.6vw,22px);line-height:1.6;margin:12px auto 0;max-width:560px;
   text-shadow:0 1px 0 rgba(255,255,255,.7)}
 
 /* ── section backgrounds & ribbon titles ── */
